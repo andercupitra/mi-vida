@@ -1,0 +1,258 @@
+/* ============================================================
+   COMPONENTS
+   ============================================================ */
+
+/* --- Preloader --- */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-md);
+  background: var(--gradient-dusk);
+  transition: opacity 1.2s var(--ease-cinematic), visibility 1.2s;
+}
+.preloader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.preloader__mark {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.35em;
+  color: var(--color-gold-soft);
+  text-transform: uppercase;
+}
+
+.preloader__bar {
+  width: min(240px, 60vw);
+  height: 1px;
+  background: rgba(255,255,255,0.15);
+  position: relative;
+  overflow: hidden;
+}
+.preloader__bar-fill {
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-blush));
+  transition: width 0.3s var(--ease-soft);
+}
+
+/* --- Elegant button --- */
+.btn-elegant {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 2.6rem;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ivory);
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color var(--dur-fast) var(--ease-soft), border-color var(--dur-fast) var(--ease-soft), transform var(--dur-fast) var(--ease-soft);
+}
+.btn-elegant::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, var(--color-gold), var(--color-blush-deep) 60%, var(--color-lilac));
+  transform: translateX(-105%);
+  transition: transform 0.6s var(--ease-cinematic);
+}
+.btn-elegant:hover::before { transform: translateX(0); }
+.btn-elegant:hover { color: var(--color-ink); border-color: transparent; }
+.btn-elegant:active { transform: scale(0.97); }
+
+/* --- Glass panel --- */
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  box-shadow: var(--glass-shadow);
+}
+
+/* --- Gallery --- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-sm);
+  width: min(1000px, 92vw);
+  margin: 0 auto;
+}
+
+.gallery__item {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.6s var(--ease-cinematic);
+}
+.gallery__item:hover { transform: translateY(-8px) scale(1.015); }
+
+.gallery__item img,
+.gallery__item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-cinematic), filter 0.6s ease;
+}
+.gallery__item:hover img,
+.gallery__item:hover video { transform: scale(1.06); }
+
+.gallery__caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 1rem 1.1rem;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--color-ivory);
+  background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+}
+
+.gallery__play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ivory);
+  font-size: 2rem;
+  opacity: 0;
+  background: rgba(0,0,0,0.15);
+  transition: opacity 0.4s ease;
+}
+.gallery__item--video:hover .gallery__play { opacity: 1; }
+
+/* --- Lightbox --- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 14, 22, 0.88);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s var(--ease-cinematic), visibility 0.5s;
+}
+.lightbox.is-open { opacity: 1; visibility: visible; }
+.lightbox__media {
+  max-width: min(90vw, 900px);
+  max-height: 85vh;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.lightbox__close {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  color: var(--color-ivory);
+  font-size: 1.6rem;
+  opacity: 0.8;
+}
+.lightbox__close:hover { opacity: 1; }
+
+/* --- Message card / form --- */
+.message-card {
+  width: min(480px, 92vw);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+}
+.message-card__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  color: var(--color-ivory);
+  margin-bottom: var(--space-sm);
+}
+.field {
+  text-align: left;
+  margin-bottom: var(--space-sm);
+}
+.field label {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold-soft);
+  margin-bottom: 0.4rem;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 12px;
+  color: var(--color-ivory);
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  resize: vertical;
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--color-gold);
+  background: rgba(255,255,255,0.12);
+}
+.field textarea { min-height: 110px; }
+
+.form-status {
+  margin-top: var(--space-sm);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--color-gold-soft);
+  min-height: 1.4em;
+}
+
+/* --- Section scaffolding --- */
+.scene {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.scene__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-bg);
+}
+
+.scene__content {
+  position: relative;
+  z-index: var(--z-content);
+  text-align: center;
+  padding: var(--space-md);
+}
+
+/* Sparkle dot used by particle overlays */
+.sparkle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--color-gold-soft);
+  animation: sparkleTwinkle 3.5s ease-in-out infinite;
+}

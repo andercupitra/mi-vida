@@ -1,0 +1,1 @@
+Opcional: tipografías locales si no usas Google Fonts.

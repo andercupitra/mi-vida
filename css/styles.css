@@ -1,0 +1,238 @@
+/* ============================================================
+   MAIN STYLES
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Marcellus&family=Inter:wght@400;500;600&display=swap');
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ivory);
+  background: var(--color-ink);
+}
+
+#app { position: relative; }
+
+/* ---------------------------------------------------------
+   SCENE 1 — Opening
+--------------------------------------------------------- */
+#scene1 { background: var(--gradient-dusk); }
+
+.scene1__eyebrow {
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-gold-soft);
+  margin-bottom: var(--space-sm);
+  opacity: 0.85;
+}
+
+.scene1__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--fs-hero);
+  line-height: 1.08;
+  background: linear-gradient(120deg, #fff 20%, var(--color-gold-soft) 50%, #fff 80%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+.scene1__subtitle {
+  margin-top: var(--space-sm);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: var(--fs-body);
+  color: rgba(255,255,255,0.78);
+}
+
+.scene1__cta { margin-top: var(--space-lg); }
+
+.flower-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------
+   TRANSITION (Three.js canvas full screen overlay)
+--------------------------------------------------------- */
+#transition {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-transition);
+  opacity: 0;
+  pointer-events: none;
+  background: #0c0810;
+}
+#transition.is-active { opacity: 1; pointer-events: all; }
+#transition canvas { display: block; width: 100%; height: 100%; }
+
+.transition__skip {
+  position: absolute;
+  bottom: var(--space-md);
+  right: var(--space-md);
+  z-index: 5;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 999px;
+  padding: 0.55rem 1.2rem;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.transition__skip:hover { color: #fff; border-color: #fff; }
+
+/* ---------------------------------------------------------
+   SCENE 2 — Romance
+--------------------------------------------------------- */
+#scene2 {
+  min-height: auto;
+  flex-direction: column;
+  padding: var(--space-xl) 0;
+  background: linear-gradient(180deg, #100b14 0%, #241a2c 45%, #3a2740 100%);
+  gap: var(--space-xl);
+}
+
+.scene2__header { text-align: center; margin-bottom: var(--space-md); padding: 0 var(--space-md); }
+.scene2__header h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  color: var(--color-ivory);
+}
+.scene2__header p {
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold-soft);
+  margin-top: 0.5rem;
+}
+
+.love-letter {
+  width: min(680px, 90vw);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+  text-align: left;
+}
+.love-letter p {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 1.2rem;
+}
+.love-letter p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  float: left;
+  line-height: 0.8;
+  padding-right: 0.15em;
+  padding-top: 0.05em;
+  color: var(--color-gold);
+}
+.love-letter .signature {
+  margin-top: var(--space-md);
+  font-style: italic;
+  text-align: right;
+  color: var(--color-gold-soft);
+}
+
+/* ---------------------------------------------------------
+   FINAL SCENE — Heart
+--------------------------------------------------------- */
+#finalScene {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: #000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#finalScene.is-active { opacity: 1; visibility: visible; pointer-events: all; }
+#finalScene canvas { width: 100%; height: 100%; display: block; }
+
+.final__message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  opacity: 0;
+}
+.final__message h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  color: var(--color-gold-soft);
+  text-shadow: 0 0 40px rgba(240,220,178,0.4);
+}
+
+.blackout {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------
+   Music toggle (persistent, small, unobtrusive)
+--------------------------------------------------------- */
+.music-toggle {
+  position: fixed;
+  top: var(--space-md);
+  right: var(--space-md);
+  z-index: 400;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.music-toggle.is-visible { opacity: 1; }
+.music-toggle svg { width: 18px; height: 18px; color: var(--color-ivory); }
+
+/* ---------------------------------------------------------
+   Scroll cue
+--------------------------------------------------------- */
+.scroll-cue {
+  position: absolute;
+  bottom: var(--space-md);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.scroll-cue::after {
+  content: "";
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+  animation: floatY 2.4s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------
+   Responsive
+--------------------------------------------------------- */
+@media (max-width: 640px) {
+  .love-letter { padding: var(--space-md) var(--space-sm); }
+  .gallery { width: 94vw; }
+  .message-card { padding: var(--space-md) var(--space-sm); }
+}

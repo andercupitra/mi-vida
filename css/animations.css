@@ -1,0 +1,54 @@
+/* ============================================================
+   KEYFRAME LIBRARY
+   ============================================================ */
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(3deg); }
+}
+
+@keyframes floatSlow {
+  0% { transform: translate3d(0,0,0) rotate(0deg); }
+  50% { transform: translate3d(6px,-24px,0) rotate(6deg); }
+  100% { transform: translate3d(0,0,0) rotate(0deg); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.55; filter: blur(2px); }
+  50% { opacity: 1; filter: blur(0.5px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes heartbeatScale {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.08); }
+  40% { transform: scale(0.98); }
+  55% { transform: scale(1.05); }
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.u-fade-in { animation: fadeIn var(--dur-med) var(--ease-cinematic) both; }
+.u-fade-up { animation: fadeUp var(--dur-med) var(--ease-cinematic) both; }

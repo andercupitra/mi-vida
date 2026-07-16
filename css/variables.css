@@ -1,0 +1,58 @@
+/* ============================================================
+   DESIGN TOKENS — "Dallana" cinematic experience
+   Palette: warm blush, ivory, champagne gold, soft lilac
+   ============================================================ */
+:root {
+  /* --- Color palette --- */
+  --color-blush: #f4d9dd;          /* soft rose */
+  --color-blush-deep: #e8b8c2;     /* deeper rose accent */
+  --color-ivory: #fbf7f3;          /* base light */
+  --color-lilac: #cbb9e8;          /* soft lilac */
+  --color-gold: #d9b26a;           /* champagne gold accent */
+  --color-gold-soft: #f0dcb2;      /* pale gold highlight */
+  --color-ink: #2b2430;            /* near-black warm ink for text */
+  --color-ink-soft: #5c5165;       /* softened ink for secondary text */
+
+  /* --- Glass / surfaces --- */
+  --glass-bg: rgba(255, 255, 255, 0.14);
+  --glass-bg-strong: rgba(255, 255, 255, 0.22);
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --glass-shadow: 0 8px 32px rgba(43, 36, 48, 0.18);
+  --glass-blur: 18px;
+
+  /* --- Gradients --- */
+  --gradient-dusk: linear-gradient(160deg, #2b2430 0%, #4a3552 45%, #7a5c78 100%);
+  --gradient-bloom: radial-gradient(circle at 50% 30%, rgba(240,220,178,0.35), transparent 60%);
+  --gradient-rose: linear-gradient(135deg, var(--color-blush) 0%, var(--color-lilac) 100%);
+
+  /* --- Typography --- */
+  --font-display: 'Cormorant Garamond', 'Playfair Display', serif;
+  --font-body: 'Marcellus', 'Cormorant Garamond', serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+
+  --fs-hero: clamp(2.4rem, 6vw, 5.2rem);
+  --fs-h1: clamp(2rem, 4vw, 3.4rem);
+  --fs-h2: clamp(1.5rem, 3vw, 2.2rem);
+  --fs-body: clamp(1rem, 1.4vw, 1.15rem);
+  --fs-small: 0.85rem;
+
+  /* --- Spacing scale --- */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+
+  /* --- Motion --- */
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.45, 0, 0.2, 1);
+  --dur-slow: 1.8s;
+  --dur-med: 0.9s;
+  --dur-fast: 0.4s;
+
+  /* --- Z layers --- */
+  --z-bg: 0;
+  --z-content: 10;
+  --z-transition: 100;
+  --z-ui: 200;
+}
